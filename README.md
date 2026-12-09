@@ -22,12 +22,6 @@ package.json      → scripts para recompilar o CSS
 
 - **Desktop (≥ 1024px):** menu lateral fixo com as seções do sistema.
 - **Celular e tablet:** cabeçalho com logo e menu inferior de navegação; formulário ocupa a largura da tela.
-
-## Recompilar o CSS (opcional)
-
-```bash
-npm install
-npm run build   # gera css/style.css
 npm run dev     # recompila automaticamente ao salvar
 ```
 
