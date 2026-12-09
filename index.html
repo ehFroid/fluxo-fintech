@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Fluxo - cadastro de nova receita">
+  <title>Fluxo | Nova Receita</title>
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <!-- CSS gerado pelo Tailwind CSS (src/input.css -> css/style.css) -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-slate-50 font-sans text-tinta antialiased">
+
+  <div class="flex min-h-screen">
+
+    <!-- ===== MENU LATERAL (desktop) ===== -->
+    <aside class="sticky top-0 hidden h-screen w-56 shrink-0 flex-col border-r border-slate-200 bg-white px-3 py-5 lg:flex">
+      <a href="index.html" class="mb-8 flex items-center gap-2 px-2">
+        <img src="img/logo.svg" alt="" class="h-12 w-12">
+        <span class="text-3xl font-medium text-tinta">Fluxo</span>
+      </a>
+
+      <nav aria-label="Menu principal" class="flex flex-1 flex-col gap-1">
+        <a href="#" class="link-menu">
+          <svg class="icone" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z" stroke-linejoin="round"/></svg>
+          Visão Geral
+        </a>
+        <a href="#" class="link-menu">
+          <svg class="icone" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="1"/><path d="M9 8h6M9 12h6M9 16h6"/></svg>
+          Extrato
+        </a>
+        <a href="#" class="link-menu link-menu-ativo" aria-current="page">
+          <svg class="icone" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4m-7 7l7-7 7 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Receitas
+        </a>
+        <a href="#" class="link-menu">
+          <svg class="icone" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-7-7l7 7 7-7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Despesas
+        </a>
+        <a href="#" class="link-menu">
+          <svg class="icone" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6a1 1 0 011-1h5l2 2h9a1 1 0 011 1v10a1 1 0 01-1 1H4a1 1 0 01-1-1z" stroke-linejoin="round"/></svg>
+          Categorias
+        </a>
+      </nav>
+
+      <a href="#" class="flex items-center gap-3 rounded-lg border border-slate-200 p-2.5 hover:bg-slate-50">
+        <img src="img/avatar.svg" alt="Foto de perfil" class="h-9 w-9 rounded-full">
+        <span class="flex-1 leading-tight">
+          <span class="block text-sm font-semibold text-tinta">Roger Belchior</span>
+          <span class="block text-xs text-slate-500">Conta pessoal</span>
+        </span>
+        <svg class="h-4 w-4 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+      </a>
+    </aside>
+
+    <!-- ===== CONTEÚDO ===== -->
+    <div class="flex flex-1 flex-col pb-20 lg:pb-0">
+
+      <!-- Cabeçalho (celular e tablet) -->
+      <header class="sticky top-0 z-10 flex items-center justify-between border-b border-slate-200 bg-white px-4 py-3 lg:hidden">
+        <a href="index.html" class="flex items-center gap-2">
+          <img src="img/logo.svg" alt="" class="h-9 w-9">
+          <span class="text-2xl font-medium">Fluxo</span>
+        </a>
+        <img src="img/avatar.svg" alt="Perfil de Roger Belchior" class="h-9 w-9 rounded-full">
+      </header>
+
+      <main class="w-full max-w-4xl flex-1 px-4 py-8 sm:px-8 lg:px-8">
+        <h1 class="text-3xl font-bold sm:text-4xl">Nova Receita</h1>
+        <p class="mt-2 text-slate-500">Adicione uma nova entrada de receita ao seu fluxo.</p>
+
+        <form action="#" class="mt-8 space-y-6 rounded-xl border border-slate-200 bg-white p-5 sm:p-9">
+
+          <!-- Valor -->
+          <div>
+            <label for="valor" class="rotulo">Valor</label>
+            <div class="flex items-stretch overflow-hidden rounded-lg border border-slate-200 focus-within:border-fluxo-500 focus-within:ring-4 focus-within:ring-fluxo-100">
+              <span class="flex items-center border-r border-slate-200 px-4 text-xl font-medium text-slate-500 sm:px-5 sm:text-2xl">R$</span>
+              <input id="valor" name="valor" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0,00" required
+                     class="w-full min-w-0 px-4 py-4 text-3xl text-tinta outline-none placeholder:text-slate-500 sm:px-6 sm:text-4xl">
+            </div>
+          </div>
+
+          <!-- Fonte da receita -->
+          <div>
+            <label for="fonte" class="rotulo">Fonte da receita</label>
+            <div class="relative">
+              <select id="fonte" name="fonte" required class="campo appearance-none pr-12 invalid:text-slate-500">
+                <option value="" disabled selected>Selecione a fonte da receita</option>
+                <option value="salario">Salário</option>
+                <option value="freelance">Freelance</option>
+                <option value="investimentos">Investimentos</option>
+                <option value="vendas">Vendas</option>
+                <option value="outros">Outros</option>
+              </select>
+              <svg class="pointer-events-none absolute right-4 top-1/2 h-5 w-5 -translate-y-1/2 text-tinta" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+            </div>
+          </div>
+
+          <!-- Data -->
+          <div>
+            <label for="data" class="rotulo">Data</label>
+            <input id="data" name="data" type="date" required class="campo">
+          </div>
+
+          <button type="submit" class="botao-primario">
+            <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l-1 13H7zM9 8V6a3 3 0 016 0v2" stroke-linejoin="round"/></svg>
+            Salvar receita
+          </button>
+        </form>
+
+        <p class="mt-6 text-center">
+          <a href="#" class="text-slate-500 hover:text-tinta hover:underline">Cancelar</a>
+        </p>
+      </main>
+    </div>
+  </div>
+
+  <!-- ===== MENU INFERIOR (celular e tablet) ===== -->
+  <nav aria-label="Menu principal" class="fixed inset-x-0 bottom-0 z-20 grid grid-cols-5 border-t border-slate-200 bg-white lg:hidden">
+    <a href="#" class="nav-mobile">
+      <svg class="icone" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z" stroke-linejoin="round"/></svg>
+      Início
+    </a>
+    <a href="#" class="nav-mobile">
+      <svg class="icone" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="1"/><path d="M9 8h6M9 12h6M9 16h6"/></svg>
+      Extrato
+    </a>
+    <a href="#" class="nav-mobile nav-mobile-ativo" aria-current="page">
+      <svg class="icone" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4m-7 7l7-7 7 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Receitas
+    </a>
+    <a href="#" class="nav-mobile">
+      <svg class="icone" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-7-7l7 7 7-7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Despesas
+    </a>
+    <a href="#" class="nav-mobile">
+      <svg class="icone" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6a1 1 0 011-1h5l2 2h9a1 1 0 011 1v10a1 1 0 01-1 1H4a1 1 0 01-1-1z" stroke-linejoin="round"/></svg>
+      Categorias
+    </a>
+  </nav>
+
+</body>
+</html>

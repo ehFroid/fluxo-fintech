@@ -1,0 +1,43 @@
+/* Arquivo-fonte do Tailwind CSS.
+   Gere o CSS final com:  npm run build  (saída em css/style.css) */
+@import "tailwindcss";
+@source "../index.html";
+
+/* Identidade visual do Fluxo */
+@theme {
+  --color-fluxo-50: #effcf9;
+  --color-fluxo-100: #d5f5ee;
+  --color-fluxo-500: #14b8a6;
+  --color-fluxo-600: #0d9488;
+  --color-fluxo-700: #0f766e;
+  --color-tinta: #0f172a;
+  --font-sans: "Inter", "Segoe UI", Roboto, "Helvetica Neue", Arial, system-ui, sans-serif;
+}
+
+/* Componentes reutilizáveis (padrão visual do sistema) */
+@layer components {
+  .link-menu {
+    @apply flex items-center gap-3 rounded-lg border-l-2 border-transparent px-4 py-3 text-[15px] font-medium text-slate-700 transition hover:bg-slate-50;
+  }
+  .link-menu-ativo {
+    @apply border-fluxo-600 bg-fluxo-50 text-fluxo-600 hover:bg-fluxo-50;
+  }
+  .icone {
+    @apply h-5 w-5 shrink-0;
+  }
+  .rotulo {
+    @apply mb-2 block text-base font-medium text-tinta;
+  }
+  .campo {
+    @apply w-full rounded-lg border border-slate-200 bg-white px-4 py-3 text-base text-tinta outline-none transition placeholder:text-slate-500 focus:border-fluxo-500 focus:ring-4 focus:ring-fluxo-100;
+  }
+  .botao-primario {
+    @apply flex w-full items-center justify-center gap-3 rounded-lg bg-fluxo-600 px-6 py-4 text-lg font-semibold text-white shadow-sm transition hover:bg-fluxo-700 focus:outline-none focus:ring-4 focus:ring-fluxo-100;
+  }
+  .nav-mobile {
+    @apply flex flex-col items-center gap-1 py-2.5 text-xs font-medium text-slate-500 hover:text-fluxo-600;
+  }
+  .nav-mobile-ativo {
+    @apply text-fluxo-600;
+  }
+}
